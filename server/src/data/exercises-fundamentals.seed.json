@@ -1,0 +1,29 @@
+[
+  {
+    "topic": "react",
+    "type": "skeleton-coding",
+    "difficulty": 1,
+    "prompt": "תרגיל בסיסי שחובה לדעת לכתוב מהזיכרון: קומפוננטה UsersList שטוענת משתמשים מ-/api/users עם fetch, מציגה loading בזמן הטעינה, וברגע שיש דאטה מציגה את שמות המשתמשים ברשימה. תכתוב מאפס.",
+    "skeleton": "import { useState, useEffect } from 'react'\n\ninterface User {\n  id: number\n  name: string\n}\n\nexport default function UsersList() {\n  // 1. state ל-users (User[])\n  // 2. state ל-loading (boolean, התחל true)\n  // 3. useEffect שיריץ fetch ל-/api/users, יעדכן state ויסיים loading\n  // 4. תצוגה: אם loading - 'טוען...' אחרת ul עם שמות\n}",
+    "solution": "import { useState, useEffect } from 'react'\n\ninterface User {\n  id: number\n  name: string\n}\n\nexport default function UsersList() {\n  const [users, setUsers] = useState<User[]>([])\n  const [loading, setLoading] = useState(true)\n\n  useEffect(() => {\n    fetch('/api/users')\n      .then(r => r.json())\n      .then(data => setUsers(data))\n      .finally(() => setLoading(false))\n  }, [])\n\n  if (loading) return <p>טוען...</p>\n\n  return (\n    <ul>\n      {users.map(u => <li key={u.id}>{u.name}</li>)}\n    </ul>\n  )\n}",
+    "explanation": "Pattern בסיסי שחוזר באלפי פרויקטים: useState ל-data ול-loading, useEffect עם array ריק שיריץ פעם אחת ב-mount, fetch + then + finally, ורינדור מותנה. שים לב ל-key ב-map - חובה."
+  },
+  {
+    "topic": "react",
+    "type": "skeleton-coding",
+    "difficulty": 2,
+    "prompt": "תרגיל בסיסי: קומפוננטה SearchableList שמקבלת prop items (string[]) ומציגה input חיפוש. הרשימה מסוננת בזמן אמת לפי הטקסט שהמשתמש מקליד (case-insensitive). יישם controlled input + filter.",
+    "skeleton": "import { useState } from 'react'\n\ninterface Props {\n  items: string[]\n}\n\nexport default function SearchableList({ items }: Props) {\n  // 1. state ל-query (string)\n  // 2. חשב filtered על בסיס items ו-query (toLowerCase + includes)\n  // 3. תצוגה: input controlled + ul עם filtered\n}",
+    "solution": "import { useState } from 'react'\n\ninterface Props {\n  items: string[]\n}\n\nexport default function SearchableList({ items }: Props) {\n  const [query, setQuery] = useState('')\n\n  const filtered = items.filter(item =>\n    item.toLowerCase().includes(query.toLowerCase())\n  )\n\n  return (\n    <div>\n      <input\n        type=\"text\"\n        value={query}\n        onChange={(e) => setQuery(e.target.value)}\n        placeholder=\"חפש...\"\n      />\n      <ul>\n        {filtered.map((item, i) => <li key={i}>{item}</li>)}\n      </ul>\n    </div>\n  )\n}",
+    "explanation": "Controlled input - value מגיע מ-state, onChange מעדכן. הסינון מבוצע בכל render - זה בסדר לרשימות קצרות. לרשימות ארוכות שווה useMemo. שני הצדדים מומרים ל-toLowerCase לחיפוש case-insensitive."
+  },
+  {
+    "topic": "react",
+    "type": "skeleton-coding",
+    "difficulty": 2,
+    "prompt": "תרגיל בסיסי שבכל ראיון: קומפוננטה DataFetcher שטוענת מ-/api/data ומטפלת ב-3 מצבים: loading (Spinner), error (הודעת שגיאה + כפתור retry), success (הצגת data.message). הכפתור retry מפעיל את ה-fetch מחדש.",
+    "skeleton": "import { useState, useEffect, useCallback } from 'react'\n\nexport default function DataFetcher() {\n  // 1. state ל-data, loading, error\n  // 2. פונקציית fetchData עטופה ב-useCallback\n  // 3. useEffect שמפעיל fetchData ב-mount\n  // 4. תצוגה - 3 מצבים: loading, error+retry, success\n}",
+    "solution": "import { useState, useEffect, useCallback } from 'react'\n\ninterface Data {\n  message: string\n}\n\nexport default function DataFetcher() {\n  const [data, setData] = useState<Data | null>(null)\n  const [loading, setLoading] = useState(true)\n  const [error, setError] = useState<string | null>(null)\n\n  const fetchData = useCallback(async () => {\n    setLoading(true)\n    setError(null)\n    try {\n      const res = await fetch('/api/data')\n      if (!res.ok) throw new Error('שגיאה בשרת')\n      const json = await res.json()\n      setData(json)\n    } catch (err) {\n      setError(err instanceof Error ? err.message : 'שגיאה')\n    } finally {\n      setLoading(false)\n    }\n  }, [])\n\n  useEffect(() => { fetchData() }, [fetchData])\n\n  if (loading) return <div className=\"spinner\">טוען...</div>\n  if (error) return (\n    <div>\n      <p>שגיאה: {error}</p>\n      <button onClick={fetchData}>נסה שוב</button>\n    </div>\n  )\n  return <p>{data?.message}</p>\n}",
+    "explanation": "שלוש מצבים מטופלים במפורש. useCallback עוטף את fetchData כך שה-reference שלה יציב, ו-useEffect מקבל אותה כתלות בלי לולאה אינסופית. try/catch/finally - הסטנדרט ל-async/await. הכפתור משתמש באותה פונקציה לrretry."
+  }
+]

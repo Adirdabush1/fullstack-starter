@@ -1,0 +1,716 @@
+[
+  {
+    "topic": "react",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "מה ההבדל בין props ל-state?",
+    "options": [
+      "props מתקבלים מההורה וקריאים בלבד, state מנוהל בקומפוננטה ומשתנה",
+      "props ניתנים לשינוי, state לא",
+      "props קיימים רק ב-class components",
+      "אין הבדל ביניהם"
+    ],
+    "correctIndex": 0,
+    "explanation": "props נכנסים מהקומפוננטה ההורה (read-only). state נוצר ומנוהל בתוך הקומפוננטה ומופעל מחדש ע\"י setter."
+  },
+  {
+    "topic": "react",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "מה זה Virtual DOM?",
+    "options": [
+      "תכונה של Angular בלבד",
+      "ייצוג קל של ה-DOM כ-JavaScript object, שעוזר ל-React להחליט מה לעדכן בפועל",
+      "DOM שנטען מהשרת",
+      "ספרייה חיצונית של node"
+    ],
+    "correctIndex": 1,
+    "explanation": "React משווה את ה-Virtual DOM הישן לחדש (diffing) ועושה רק את העדכונים המינימליים ב-DOM האמיתי. התהליך נקרא Reconciliation."
+  },
+  {
+    "topic": "react",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "מהי JSX?",
+    "options": [
+      "שפת תכנות חדשה",
+      "תוסף ל-CSS",
+      "אובייקט JSON",
+      "תחביר שמאפשר לכתוב מבנה דמוי-HTML בתוך JavaScript, ומתורגם לקריאות לפונקציה createElement"
+    ],
+    "correctIndex": 3,
+    "explanation": "JSX זה syntactic sugar. כל תג כמו div הופך לקריאה React.createElement('div', props, children) ע\"י מהדר (Babel/SWC)."
+  },
+  {
+    "topic": "react",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "איזה Hook ירוץ אחרי כל render כברירת מחדל?",
+    "options": ["useState", "useEffect", "useMemo", "useCallback"],
+    "correctIndex": 1,
+    "explanation": "useEffect ללא dependency array רץ אחרי כל render. עם array ריק רץ פעם אחת בלבד. עם dependencies רץ כשהן משתנות."
+  },
+  {
+    "topic": "react",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "למה צריך תכונת key באיברי רשימה?",
+    "options": [
+      "כדי שאפשר יהיה לסדר אוטומטית",
+      "זה רק decoration, לא חובה",
+      "כדי שאלגוריתם ה-diffing של React יזהה איזה איבר השתנה, נוסף או הוסר",
+      "כדי לאפשר sorting"
+    ],
+    "correctIndex": 2,
+    "explanation": "key נותן זהות יציבה לכל איבר ברשימה. בלי key, React יזהה לפי מיקום ב-array, מה שגורם לבאגים כשרשימה משתנה. חובה key ייחודי (לא index אם אפשר)."
+  },
+  {
+    "topic": "react",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "מה ההבדל בין Controlled ל-Uncontrolled input?",
+    "options": [
+      "Controlled שולט דרך state ו-onChange, Uncontrolled נשלט ע\"י הדפדפן וניגשים דרך ref",
+      "Controlled הוא HTML רגיל, Uncontrolled הוא JSX",
+      "אין הבדל פונקציונלי",
+      "Uncontrolled מהיר יותר תמיד"
+    ],
+    "correctIndex": 0,
+    "explanation": "Controlled - הערך בא מ-state. Uncontrolled - הערך נשמר ב-DOM, ניגשים דרך ref. Controlled מאפשר validation ושליטה מלאה."
+  },
+  {
+    "topic": "react",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "מה התפקיד של useMemo?",
+    "options": [
+      "ליצור משתנה גלובלי",
+      "להחליף את useState",
+      "לאחסן תוצאה של חישוב יקר ולמנוע חישוב מחדש כשהתלויות לא השתנו",
+      "לעשות fetch לדאטה"
+    ],
+    "correctIndex": 2,
+    "explanation": "useMemo מאחסן (memoize) ערך מחושב. שימושי כשהחישוב יקר ויש דרך להוכיח שלא צריך לחזור עליו אם התלויות לא השתנו."
+  },
+  {
+    "topic": "react",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "מה ההבדל בין useMemo ל-useCallback?",
+    "options": [
+      "useMemo מחזיר ערך, useCallback מחזיר פונקציה memoized",
+      "אין הבדל",
+      "useCallback רק ל-server components",
+      "useMemo רק ל-class components"
+    ],
+    "correctIndex": 0,
+    "explanation": "useMemo(() => calc(), deps) מחזיר את התוצאה. useCallback(fn, deps) מחזיר את הפונקציה עצמה. useCallback שווה ערך ל-useMemo(() => fn, deps)."
+  },
+  {
+    "topic": "react",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "מה Lifting State Up?",
+    "options": [
+      "Hook חדש ב-React 19",
+      "להעביר state להורה משותף כשכמה ילדים צריכים את אותו state",
+      "להעביר state ל-Context",
+      "תכונה של Redux"
+    ],
+    "correctIndex": 1,
+    "explanation": "כשכמה קומפוננטות אחיות צריכות את אותו state, מעלים אותו לאב המשותף. האב מעביר את ה-state כ-prop והפונקציה לעדכון כ-callback."
+  },
+  {
+    "topic": "react",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "מהו Context ב-React?",
+    "options": [
+      "ספרייה חיצונית",
+      "תחליף מלא ל-Redux",
+      "מנגנון להעביר ערכים בעץ הקומפוננטות בלי props-drilling",
+      "קובץ תצורה"
+    ],
+    "correctIndex": 2,
+    "explanation": "Context מאפשר לקומפוננטה לתת ערך לכל הצאצאים שלה דרך Provider, ולקרוא אותו דרך useContext. מתאים ל-theme, auth, locale."
+  },
+  {
+    "topic": "react",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "מתי כדאי להשתמש ב-useReducer במקום useState?",
+    "options": [
+      "כל פעם, useState מיושן",
+      "כשה-state מורכב או כשיש מעברים בין מצבים עם לוגיקה",
+      "רק ב-server components",
+      "רק ב-class components"
+    ],
+    "correctIndex": 1,
+    "explanation": "useReducer מתאים כשיש state מורכב (object/nested) או כשעדכון אחד תלוי בכמה ערכים. מפריד את הלוגיקה (reducer) מהקריאה (dispatch)."
+  },
+  {
+    "topic": "react",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "מה Custom Hook?",
+    "options": [
+      "פונקציה רגילה ש-React מריץ",
+      "פונקציה ששמה מתחיל ב-use ומאפשרת לחלק לוגיקת state בין קומפוננטות",
+      "Hook שאפשר להריץ מחוץ לקומפוננטה",
+      "תכונה של Vue"
+    ],
+    "correctIndex": 1,
+    "explanation": "Custom Hook הוא פונקציה ששמה מתחיל ב-use, יכולה להשתמש ב-Hooks אחרים, ומחזירה ערכים. דוגמה: useFetch, useDebounce, useLocalStorage."
+  },
+  {
+    "topic": "react",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "מה זה React.memo?",
+    "options": [
+      "Hook לשמירת מידע",
+      "HOC שמונע re-render של קומפוננטה אם ה-props שלה לא השתנו",
+      "תחליף ל-useEffect",
+      "ספריית caching"
+    ],
+    "correctIndex": 1,
+    "explanation": "React.memo עוטף קומפוננטה ומשווה את ה-props (shallow). אם לא השתנו, מדלג על re-render. שימושי לקומפוננטות יקרות שמקבלות props קבועים."
+  },
+  {
+    "topic": "react",
+    "type": "fill-in-blanks",
+    "difficulty": 1,
+    "prompt": "השלם את ה-useState שמאתחל counter ל-0",
+    "codeTemplate": "const [count, {{blank_1}}] = {{blank_2}}({{blank_3}})",
+    "blanks": [
+      { "id": "blank_1", "answer": "setCount", "hint": "setter" },
+      { "id": "blank_2", "answer": "useState", "hint": "Hook" },
+      { "id": "blank_3", "answer": "0", "hint": "initial" }
+    ],
+    "explanation": "useState מחזיר tuple של [value, setter]. הפרמטר הוא הערך ההתחלתי."
+  },
+  {
+    "topic": "react",
+    "type": "fill-in-blanks",
+    "difficulty": 2,
+    "prompt": "השלם useEffect שירוץ רק כש-userId משתנה",
+    "codeTemplate": "{{blank_1}}(() => {\n  fetchUser(userId)\n}, [{{blank_2}}])",
+    "blanks": [
+      { "id": "blank_1", "answer": "useEffect", "hint": "Hook" },
+      { "id": "blank_2", "answer": "userId", "hint": "dependency" }
+    ],
+    "explanation": "dependency array שמכיל userId גורם ל-useEffect לרוץ רק כשהוא משתנה."
+  },
+  {
+    "topic": "react",
+    "type": "fill-in-blanks",
+    "difficulty": 2,
+    "prompt": "השלם useMemo שמחשב סכום מהמערך",
+    "codeTemplate": "const total = {{blank_1}}(() => items.reduce((s, i) => s + i.price, 0), [{{blank_2}}])",
+    "blanks": [
+      { "id": "blank_1", "answer": "useMemo", "hint": "memoization" },
+      { "id": "blank_2", "answer": "items", "hint": "dependency" }
+    ],
+    "explanation": "useMemo שומר את התוצאה ומחשב מחדש רק כשתלות משתנה."
+  },
+  {
+    "topic": "react",
+    "type": "fill-in-blanks",
+    "difficulty": 2,
+    "prompt": "השלם destructuring של props",
+    "codeTemplate": "function Card({ {{blank_1}}, {{blank_2}} }: CardProps) {\n  return <h1>{title} {description}</h1>\n}",
+    "blanks": [
+      { "id": "blank_1", "answer": "title", "hint": "ראשון" },
+      { "id": "blank_2", "answer": "description", "hint": "שני" }
+    ],
+    "explanation": "Destructuring של props מקצר. שווה ל-function Card(props) { const { title, description } = props }"
+  },
+  {
+    "topic": "react",
+    "type": "skeleton-coding",
+    "difficulty": 2,
+    "prompt": "השלם קומפוננטה Greeting שמציגה ברכה אישית לפי name",
+    "skeleton": "interface GreetingProps {\n  name: string\n}\n\nexport default function Greeting({ name }: GreetingProps) {\n  // החזר h1 עם ברכה\n}",
+    "solution": "interface GreetingProps {\n  name: string\n}\n\nexport default function Greeting({ name }: GreetingProps) {\n  return <h1>שלום {name}</h1>\n}",
+    "explanation": "Functional component מקבלת props ומחזירה JSX."
+  },
+  {
+    "topic": "react",
+    "type": "skeleton-coding",
+    "difficulty": 3,
+    "prompt": "השלם custom hook useToggle שמחזיר ערך בוליאני ופונקציה להפיכה",
+    "skeleton": "import { useState } from 'react'\n\nexport function useToggle(initial: boolean = false): [boolean, () => void] {\n  // השלם כאן\n}",
+    "solution": "import { useState } from 'react'\n\nexport function useToggle(initial: boolean = false): [boolean, () => void] {\n  const [value, setValue] = useState(initial)\n  const toggle = () => setValue(v => !v)\n  return [value, toggle]\n}",
+    "explanation": "Custom Hook מתחיל ב-use, משתמש ב-Hooks אחרים ומחזיר ערכים."
+  },
+  {
+    "topic": "react",
+    "type": "pseudo-to-syntax",
+    "difficulty": 1,
+    "prompt": "תרגם לקוד React",
+    "pseudoSteps": [
+      "1. ייבא useState מ-react",
+      "2. צור קומפוננטה בשם Counter",
+      "3. הגדר state בשם count עם ערך התחלתי 0",
+      "4. החזר button שמציג count, ובלחיצה מעלה ב-1"
+    ],
+    "expectedCode": "import { useState } from 'react'\n\nexport default function Counter() {\n  const [count, setCount] = useState(0)\n  return <button onClick={() => setCount(count + 1)}>{count}</button>\n}",
+    "explanation": "Counter קלאסי - useState, JSX, event handler."
+  },
+  {
+    "topic": "react",
+    "type": "pseudo-to-syntax",
+    "difficulty": 2,
+    "prompt": "תרגם לקוד React",
+    "pseudoSteps": [
+      "1. ייבא useState ו-useEffect מ-react",
+      "2. צור קומפוננטה UserProfile שמקבלת prop userId מסוג מספר",
+      "3. הגדר state user שערכו ההתחלתי null",
+      "4. ב-useEffect שתלוי ב-userId, קרא fetch לכתובת /api/users עם ה-id, המר ל-JSON ושמור ב-state",
+      "5. אם user הוא null החזר טוען, אחרת החזר h1 עם user.name"
+    ],
+    "expectedCode": "import { useState, useEffect } from 'react'\n\nexport default function UserProfile({ userId }: { userId: number }) {\n  const [user, setUser] = useState(null)\n  useEffect(() => {\n    fetch(`/api/users/${userId}`).then(r => r.json()).then(setUser)\n  }, [userId])\n  if (!user) return 'טוען...'\n  return <h1>{user.name}</h1>\n}",
+    "explanation": "Pattern של data fetching - useState + useEffect."
+  },
+
+  {
+    "topic": "typescript",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "מה ההבדל בין interface ל-type?",
+    "options": [
+      "interface יכול לתאר רק אובייקטים ומאפשר declaration merging, type גמיש יותר ותומך ב-union ו-primitive",
+      "אין הבדל בכלל",
+      "type מהיר יותר",
+      "interface עובד רק ב-React"
+    ],
+    "correctIndex": 0,
+    "explanation": "interface מתאים לחוזים של אובייקטים ותומך ב-merging. type גמיש יותר - union, intersection, primitive, mapped types."
+  },
+  {
+    "topic": "typescript",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "מה עושה Generic ב-TypeScript?",
+    "options": [
+      "מוחק את הטיפוסים",
+      "מאפשר לכתוב קוד שעובד עם סוגים שונים תוך שמירה על type safety",
+      "תכונה של React בלבד",
+      "מאיט את הקוד"
+    ],
+    "correctIndex": 1,
+    "explanation": "Generic כמו <T> מאפשר פרמטריזציה של סוגים. דוגמה - function identity של T מקבל T ומחזיר T."
+  },
+  {
+    "topic": "typescript",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "מה Partial<User> מייצג?",
+    "options": [
+      "סוג חדש שבו כל ה-properties של User הופכים אופציונליים",
+      "ההפך מ-Required",
+      "מסיר את כל ה-properties",
+      "ממיר ל-class"
+    ],
+    "correctIndex": 0,
+    "explanation": "Partial הוא Utility Type שמוסיף ? לכל field. שימושי ל-updates שמקבלים תת-קבוצה של שדות."
+  },
+  {
+    "topic": "typescript",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "מה Pick<User, 'id' | 'email'> מייצג?",
+    "options": [
+      "מחיקת השדות id ו-email מ-User",
+      "סוג חדש עם רק השדות id ו-email מ-User",
+      "מערך של User",
+      "Promise של User"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pick בוחר שדות מסוימים מ-type. ההפך הוא Omit שמסיר שדות."
+  },
+  {
+    "topic": "typescript",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "מה Type Narrowing?",
+    "options": [
+      "מחיקת types שלא בשימוש",
+      "הקטנת גודל קובץ",
+      "תהליך בו TypeScript מצמצם את הסוג של משתנה לפי בדיקות כמו typeof או instanceof",
+      "תכונה של ES2025"
+    ],
+    "correctIndex": 2,
+    "explanation": "אם פותחים בלוק if עם typeof x equal string, בתוכו TS יודע ש-x הוא string. נקרא narrowing."
+  },
+  {
+    "topic": "typescript",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "מה ההבדל בין any ל-unknown?",
+    "options": [
+      "אין הבדל",
+      "any פותח את הדלת לכל שגיאה, unknown מחייב לבדוק טיפוס לפני שימוש",
+      "unknown מהיר יותר",
+      "any לא נתמך יותר"
+    ],
+    "correctIndex": 1,
+    "explanation": "any כובה את כל הבדיקות של TypeScript. unknown דורש narrowing לפני שימוש. unknown תמיד עדיף."
+  },
+  {
+    "topic": "typescript",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "מה Discriminated Union?",
+    "options": [
+      "סוג שאסור להשתמש בו",
+      "Union של אובייקטים שלכל אחד מהם שדה מזהה משותף (כמו type) שמאפשר ל-TS לדעת איזה variant אתה משתמש בו",
+      "תכונה של Java",
+      "סוג מיוחד של array"
+    ],
+    "correctIndex": 1,
+    "explanation": "כשיש שדה משותף עם ערך literal, TS יודע לצמצם את הסוג לפיו. למשל - shape של type circle או type square."
+  },
+  {
+    "topic": "typescript",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "מתי נשתמש ב-as const?",
+    "options": [
+      "אף פעם",
+      "כדי להפוך מערך/אובייקט ל-readonly literal types במקום types רחבים",
+      "כדי לבטל TypeScript",
+      "כדי להמיר משתנה לקבוע ב-JS"
+    ],
+    "correctIndex": 1,
+    "explanation": "['a','b'] as const יוצר readonly tuple ['a','b'] במקום string[]. שימושי לטיפוסי literal."
+  },
+  {
+    "topic": "typescript",
+    "type": "fill-in-blanks",
+    "difficulty": 2,
+    "prompt": "השלם פונקציה generic שמחזירה את האיבר הראשון של מערך",
+    "codeTemplate": "function first<{{blank_1}}>(arr: {{blank_2}}[]): {{blank_3}} | undefined {\n  return arr[0]\n}",
+    "blanks": [
+      { "id": "blank_1", "answer": "T", "hint": "type parameter" },
+      { "id": "blank_2", "answer": "T", "hint": "type" },
+      { "id": "blank_3", "answer": "T", "hint": "return type" }
+    ],
+    "explanation": "<T> מסמן type parameter. הסוג נקבע אוטומטית לפי הקריאה."
+  },
+  {
+    "topic": "typescript",
+    "type": "fill-in-blanks",
+    "difficulty": 1,
+    "prompt": "השלם interface של User",
+    "codeTemplate": "interface User {\n  id: {{blank_1}}\n  name: string\n  email{{blank_2}}: string\n}",
+    "blanks": [
+      { "id": "blank_1", "answer": "string", "hint": "type of id" },
+      { "id": "blank_2", "answer": "?", "hint": "optional marker" }
+    ],
+    "explanation": "סימן שאלה הופך שדה לאופציונלי - הוא יכול להיות string או undefined."
+  },
+  {
+    "topic": "typescript",
+    "type": "fill-in-blanks",
+    "difficulty": 2,
+    "prompt": "השלם Utility Types - להפוך את כל השדות של User לאופציונליים",
+    "codeTemplate": "type UserUpdate = {{blank_1}}<User>",
+    "blanks": [
+      { "id": "blank_1", "answer": "Partial", "hint": "Utility Type" }
+    ],
+    "explanation": "Partial<T> הופך את כל השדות של T לאופציונליים."
+  },
+  {
+    "topic": "typescript",
+    "type": "skeleton-coding",
+    "difficulty": 2,
+    "prompt": "השלם type guard שמזהה אם ערך הוא string",
+    "skeleton": "function isString(value: unknown): value is string {\n  // השלם\n}",
+    "solution": "function isString(value: unknown): value is string {\n  return typeof value === 'string'\n}",
+    "explanation": "value is string הוא Type Predicate. אם מחזיר true, TS יצמצם את הסוג ל-string."
+  },
+  {
+    "topic": "typescript",
+    "type": "pseudo-to-syntax",
+    "difficulty": 2,
+    "prompt": "תרגם לקוד TypeScript",
+    "pseudoSteps": [
+      "1. הגדר type Status שיכול להיות success או error או pending",
+      "2. הגדר interface ApiResponse עם generic T, עם שדות - status מסוג Status, data אופציונלי של T, error אופציונלי של string",
+      "3. צור פונקציה createSuccess שמקבלת data של T ומחזירה ApiResponse של T עם status success"
+    ],
+    "expectedCode": "type Status = 'success' | 'error' | 'pending'\n\ninterface ApiResponse<T> {\n  status: Status\n  data?: T\n  error?: string\n}\n\nfunction createSuccess<T>(data: T): ApiResponse<T> {\n  return { status: 'success', data }\n}",
+    "explanation": "Union type, generic interface, וגנריות בפונקציה."
+  },
+
+  {
+    "topic": "node",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "מה ה-Event Loop ב-Node.js?",
+    "options": [
+      "Thread נפרד",
+      "ספרייה חיצונית",
+      "מנגנון שמאפשר ל-Node single-threaded לטפל ב-IO אסינכרוני בלי לחסום את ה-thread הראשי",
+      "פקודה ב-Express"
+    ],
+    "correctIndex": 2,
+    "explanation": "Node רץ ב-single thread. ה-Event Loop בודק תורי callbacks ומבצע אותם כשה-thread פנוי."
+  },
+  {
+    "topic": "node",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "מה ההבדל בין require ל-import?",
+    "options": [
+      "אין הבדל",
+      "require הוא CommonJS שטוען בזמן ריצה, import הוא ES Modules סטטי שמתאים יותר ל-tree-shaking",
+      "import עובד רק בדפדפן",
+      "require עובד רק עם React"
+    ],
+    "correctIndex": 1,
+    "explanation": "CommonJS - require - דינמי runtime. ES Modules - import - סטטי, build-time, טוב יותר ל-bundling."
+  },
+  {
+    "topic": "node",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "מה תפקיד middleware ב-Express?",
+    "options": [
+      "כלי DevOps",
+      "פונקציה שמקבלת request, response, ו-next, ומעבדת בקשה לפני שהיא מגיעה ל-handler",
+      "סוג של DB",
+      "ספרייה ל-frontend"
+    ],
+    "correctIndex": 1,
+    "explanation": "Middleware רץ בסדר ההצהרה. שימושים - logging, auth, parsing, error handling. חייב לקרוא ל-next או לשלוח response."
+  },
+  {
+    "topic": "node",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "איך מטפלים נכון בשגיאות ב-async/await?",
+    "options": [
+      "להוסיף catch אחרי await",
+      "להשתמש ב-try ו-catch סביב הקוד עם await",
+      "לא צריך לטפל",
+      "process.exit"
+    ],
+    "correctIndex": 1,
+    "explanation": "async/await הופך Promise rejection ל-exception רגיל. try { await ... } catch { ... } הוא הסטנדרט."
+  },
+  {
+    "topic": "node",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "מה ההבדל בין req.body, req.params, ו-req.query?",
+    "options": [
+      "כולם זהים",
+      "body מ-POST body, params מהראוט כמו /users/:id, query מאחרי סימן שאלה בכתובת",
+      "body רק ב-GET",
+      "query רק ב-POST"
+    ],
+    "correctIndex": 1,
+    "explanation": "params - חלק מ-URL הדינמי. query - אחרי ?key=value. body - גוף הבקשה ב-POST/PUT."
+  },
+  {
+    "topic": "node",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "מה זה CORS?",
+    "options": [
+      "סוג של DB",
+      "Cross-Origin Resource Sharing - מנגנון בדפדפן שמגביל בקשות בין דומיינים שונים, אלא אם השרת מאשר",
+      "פקודה של git",
+      "פרוטוקול של MongoDB"
+    ],
+    "correctIndex": 1,
+    "explanation": "הדפדפן חוסם בקשות אם השרת לא מחזיר header Access-Control-Allow-Origin. צריך להגדיר CORS ב-Express."
+  },
+  {
+    "topic": "node",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "מה משמעות HTTP 200, 201, 204, 400, 401, 403, 404, 500?",
+    "options": [
+      "200 OK, 201 Created, 204 No Content, 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 500 Server Error",
+      "כולם אומרים אותו דבר",
+      "רק 200 ו-404 בשימוש",
+      "200 שגיאה, 404 הצלחה"
+    ],
+    "correctIndex": 0,
+    "explanation": "2xx הצלחה. 4xx שגיאת לקוח. 5xx שגיאת שרת. חשוב להחזיר את הקוד הנכון לפי המקרה."
+  },
+  {
+    "topic": "node",
+    "type": "fill-in-blanks",
+    "difficulty": 1,
+    "prompt": "השלם middleware של Express שמדפיס את הנתיב של כל בקשה",
+    "codeTemplate": "app.use((req, res, {{blank_1}}) => {\n  console.log(req.{{blank_2}})\n  {{blank_3}}()\n})",
+    "blanks": [
+      { "id": "blank_1", "answer": "next", "hint": "3rd param" },
+      { "id": "blank_2", "answer": "path", "hint": "request field" },
+      { "id": "blank_3", "answer": "next", "hint": "continue" }
+    ],
+    "explanation": "כל middleware מקבל req, res, next. חייב לקרוא ל-next או לשלוח response."
+  },
+  {
+    "topic": "node",
+    "type": "skeleton-coding",
+    "difficulty": 2,
+    "prompt": "השלם Express route שמחזיר user לפי id, ואם לא קיים מחזיר 404",
+    "skeleton": "app.get('/users/:id', async (req, res) => {\n  // 1. שלוף user מ-DB לפי req.params.id\n  // 2. אם null - שלח 404 עם הודעה\n  // 3. אחרת - שלח את ה-user\n})",
+    "solution": "app.get('/users/:id', async (req, res) => {\n  const user = await db.users.findById(req.params.id)\n  if (!user) return res.status(404).json({ error: 'User not found' })\n  res.json(user)\n})",
+    "explanation": "params מהראוט. res.status(code).json(body) לשליחת תגובה."
+  },
+  {
+    "topic": "node",
+    "type": "pseudo-to-syntax",
+    "difficulty": 2,
+    "prompt": "תרגם לקוד Express",
+    "pseudoSteps": [
+      "1. ייבא express",
+      "2. צור את ה-app",
+      "3. הוסף middleware של JSON",
+      "4. הגדר POST על /login שמקבל email ו-password ומחזיר אובייקט עם token",
+      "5. הפעל את ה-app על port 3001"
+    ],
+    "expectedCode": "import express from 'express'\n\nconst app = express()\napp.use(express.json())\n\napp.post('/login', (req, res) => {\n  const { email, password } = req.body\n  res.json({ token: 'fake-jwt' })\n})\n\napp.listen(3001)",
+    "explanation": "express.json() parses JSON body. POST handler קורא מ-req.body. listen() מפעיל את השרת."
+  },
+
+  {
+    "topic": "databases",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "מה ההבדל העיקרי בין MongoDB ל-PostgreSQL?",
+    "options": [
+      "MongoDB מסמכי (NoSQL), PostgreSQL רלציוני עם טבלאות ו-JOIN",
+      "MongoDB מהיר תמיד",
+      "אין הבדל",
+      "PostgreSQL רק ל-frontend"
+    ],
+    "correctIndex": 0,
+    "explanation": "MongoDB - documents ב-collections, schema גמיש. PostgreSQL - rows ב-tables, schema קבוע, JOINs חזקים, ACID transactions."
+  },
+  {
+    "topic": "databases",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "מתי נשתמש ב-embed במקום reference ב-MongoDB?",
+    "options": [
+      "תמיד",
+      "כשהדאטה הפנימית קטנה, נצרכת תמיד יחד עם החיצונית, ולא משתנה לבד",
+      "אף פעם",
+      "רק ב-Postgres"
+    ],
+    "correctIndex": 1,
+    "explanation": "Embed טוב ליחס 1-to-few כשהדאטה נצרכת תמיד יחד. אם הדאטה הפנימית גדלה ללא הגבלה או משוכפלת - עדיף reference."
+  },
+  {
+    "topic": "databases",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "מה זה INDEX במסד נתונים?",
+    "options": [
+      "סדר השורות פיזית",
+      "מבנה נתונים כמו B-Tree שמאיץ חיפושים ומונע סריקה מלאה של הטבלה",
+      "עיצוב הטבלה",
+      "טבלה אחרת"
+    ],
+    "correctIndex": 1,
+    "explanation": "Index מאפשר חיפוש מהיר בלוגריתמי במקום ליניארי. עלות - כתיבה איטית יותר ושטח אחסון נוסף."
+  },
+  {
+    "topic": "databases",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "מה זה JOIN ב-SQL?",
+    "options": [
+      "כפתור ב-GUI",
+      "פעולה שמשלבת שורות מכמה טבלאות לפי קשר מפתח (FK ו-PK)",
+      "סוג של index",
+      "פקודה רק ב-Mongo"
+    ],
+    "correctIndex": 1,
+    "explanation": "JOIN משלב טבלאות. INNER מחזיר רק התאמות. LEFT מחזיר את כל השמאלית ו-NULL לימנית בלי התאמה."
+  },
+  {
+    "topic": "databases",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "מה ההבדל בין PRIMARY KEY ל-FOREIGN KEY?",
+    "options": [
+      "PRIMARY מזהה ייחודי בטבלה, FOREIGN מצביע ל-PRIMARY של טבלה אחרת ומקשר בין טבלאות",
+      "אין הבדל",
+      "FOREIGN רק ב-NoSQL",
+      "PRIMARY רק ב-MongoDB"
+    ],
+    "correctIndex": 0,
+    "explanation": "Primary Key הוא מזהה ייחודי בטבלה (לרוב id). Foreign Key מצביע ל-PK של טבלה אחרת ויוצר קשר."
+  },
+  {
+    "topic": "databases",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "מה זה ACID?",
+    "options": [
+      "סוג של DB",
+      "Atomicity, Consistency, Isolation, Durability - 4 התכונות שמבטיחות עסקאות אמינות במסד נתונים רלציוני",
+      "ספריית JS",
+      "פרוטוקול של HTTP"
+    ],
+    "correctIndex": 1,
+    "explanation": "ACID - אטומיות (הכל או כלום), עקביות (חוקים נשמרים), בידוד (עסקאות לא מפריעות), עמידות (השינוי שורד)."
+  },
+  {
+    "topic": "databases",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "מה זה Normalization ב-SQL?",
+    "options": [
+      "המרה ל-CSV",
+      "תהליך פירוק הדאטה לטבלאות קטנות וקשורות כדי להימנע מכפילויות",
+      "המרת אותיות לקטנות",
+      "סוג של index"
+    ],
+    "correctIndex": 1,
+    "explanation": "Normalization מפרק טבלה גדולה לטבלאות קטנות עם FK. מונע כפילות נתונים ובעיות עדכון."
+  },
+  {
+    "topic": "databases",
+    "type": "fill-in-blanks",
+    "difficulty": 1,
+    "prompt": "השלם שאילתת SQL שמחזירה משתמשים עם שמות הפוסטים שלהם",
+    "codeTemplate": "SELECT u.name, p.title\nFROM users u\n{{blank_1}} JOIN posts p ON p.user_id = u.{{blank_2}}",
+    "blanks": [
+      { "id": "blank_1", "answer": "INNER", "hint": "JOIN type" },
+      { "id": "blank_2", "answer": "id", "hint": "primary key" }
+    ],
+    "explanation": "INNER JOIN מחזיר רק שורות עם התאמה בשתי הטבלאות."
+  },
+  {
+    "topic": "databases",
+    "type": "skeleton-coding",
+    "difficulty": 2,
+    "prompt": "השלם Mongoose query שמחזיר 10 מוצרים הכי יקרים מקטגוריית electronics",
+    "skeleton": "// השלם:\n// 1. find לפי category electronics\n// 2. sort לפי price יורד\n// 3. limit ל-10\nconst products = await Product.{{}}",
+    "solution": "const products = await Product.find({ category: 'electronics' }).sort({ price: -1 }).limit(10)",
+    "explanation": "Mongoose chainable - find, sort, limit. minus 1 = יורד, 1 = עולה."
+  },
+  {
+    "topic": "databases",
+    "type": "pseudo-to-syntax",
+    "difficulty": 3,
+    "prompt": "תרגם ל-MongoDB aggregation pipeline",
+    "pseudoSteps": [
+      "1. שלוף הזמנות בסטטוס paid",
+      "2. קבץ לפי userId וחשב סך התשלום (סכום של amount)",
+      "3. מיין יורד לפי הסכום",
+      "4. החזר רק את 5 הראשונים"
+    ],
+    "expectedCode": "Order.aggregate([\n  { $match: { status: 'paid' } },\n  { $group: { _id: '$userId', total: { $sum: '$amount' } } },\n  { $sort: { total: -1 } },\n  { $limit: 5 }\n])",
+    "explanation": "Aggregation pipeline בנוי שלבים - match, group, sort, limit. סימן $ לפני שם שדה הוא reference."
+  }
+]

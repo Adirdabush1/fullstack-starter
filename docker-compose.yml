@@ -1,0 +1,50 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: codemode-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: codemode
+      POSTGRES_PASSWORD: codemode_dev_pw
+      POSTGRES_DB: codemode
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U codemode -d codemode"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  mongo:
+    image: mongo:7
+    container_name: codemode-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: codemode
+      MONGO_INITDB_ROOT_PASSWORD: codemode_dev_pw
+      MONGO_INITDB_DATABASE: codemode
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  mongo-express:
+    image: mongo-express:latest
+    container_name: codemode-mongo-express
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: codemode
+      ME_CONFIG_MONGODB_ADMINPASSWORD: codemode_dev_pw
+      ME_CONFIG_MONGODB_URL: mongodb://codemode:codemode_dev_pw@mongo:27017/
+      ME_CONFIG_BASICAUTH_USERNAME: admin
+      ME_CONFIG_BASICAUTH_PASSWORD: admin
+    ports:
+      - "8081:8081"
+
+volumes:
+  postgres_data:
+  mongo_data:

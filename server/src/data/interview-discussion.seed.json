@@ -1,0 +1,777 @@
+[
+  {
+    "topic": "react",
+    "type": "discussion",
+    "difficulty": 2,
+    "prompt": "ספר על פרויקט React שבנית. מה היה האתגר הכי קשה בו ואיך פתרת אותו?",
+    "keyPoints": [
+      "תאר את הפרויקט במשפט-שניים (מה עושים, למי, מה ה-tech stack)",
+      "הצג את האתגר הספציפי (בעיית performance, אינטגרציה מורכבת, UX קשה)",
+      "הסבר מה ניסית קודם ולמה לא עבד",
+      "תאר את הפתרון שבחרת ולמה הוא היה הנכון",
+      "סיים בלקח / מה היית עושה אחרת היום"
+    ],
+    "sampleAnswer": "ב-MSapps בניתי מודול של פיד תוכן עם infinite scroll ו-skeleton loaders. האתגר הקשה ביותר היה race condition - כשהמשתמש גלל מהר, בקשות API חזרו לא לפי הסדר ופריטים ישנים החליפו חדשים. תחילה ניסיתי לבטל בקשות ידנית, אבל זה היה שביר. הפתרון היה להוסיף request id לכל קריאה ולהשליך תוצאות שלא תואמות לבקשה הנוכחית, פלוס AbortController כדי לנקות בקשות שלא רלוונטיות. הלקח: race conditions ב-frontend הם לא תיאורטיים, וצריך לחשוב עליהם כל פעם שיש fetch תלוי-state."
+  },
+  {
+    "topic": "react",
+    "type": "discussion",
+    "difficulty": 1,
+    "prompt": "למה בחרת React ולא framework אחר כמו Vue או Angular?",
+    "keyPoints": [
+      "אקוסיסטם וקהילה (npm packages, hiring pool)",
+      "גמישות - React לא מכתיב ארכיטקטורה",
+      "Reusability של קומפוננטות",
+      "תמיכה ב-React Native לפיתוח מובייל",
+      "ניסיון אישי / היכרות עם הכלים"
+    ],
+    "sampleAnswer": "בחרתי React כי הוא מציע את האקוסיסטם הגדול ביותר (Next.js, React Native, ספריות UI), קל לגייס מפתחים מנוסים בו, והוא מספיק unopinionated כדי להתאים לפרויקטים מסוגים שונים. בנוסף הניסיון שלי איתו עמוק יותר, ובהינתן ש-React Native משתף את אותו mental model - אני יכול לבנות גם מובייל באותה שיטה."
+  },
+  {
+    "topic": "react",
+    "type": "discussion",
+    "difficulty": 2,
+    "prompt": "מתי React עושה re-render בפועל?",
+    "keyPoints": [
+      "כשמשתנה state בקומפוננטה (useState/useReducer)",
+      "כשהאב מרנדר מחדש (גם אם props לא השתנו, אלא אם יש memo)",
+      "כש-Context משתנה ויש useContext לערך הזה",
+      "כש-Hook מסוג useSyncExternalStore רושם שינוי",
+      "ההבדל בין re-render של הוירטואלי לעדכון של ה-DOM האמיתי"
+    ],
+    "sampleAnswer": "React מבצע re-render כש-state בקומפוננטה משתנה, כשההורה מרנדר, או כש-Context שהקומפוננטה צורכת משתנה. חשוב להבחין - re-render הוא רק הרצה מחדש של פונקציית הקומפוננטה ויצירת Virtual DOM חדש. רק אחרי השוואת ה-Virtual DOM (diffing) React מעדכן את ה-DOM האמיתי, ורק אם משהו באמת השתנה. לכן ניתן לעשות אופטימיזציות עם React.memo, useMemo ו-useCallback."
+  },
+  {
+    "topic": "react",
+    "type": "discussion",
+    "difficulty": 3,
+    "prompt": "אפליקציית React שלך איטית. איך היית מאבחן את הבעיה?",
+    "keyPoints": [
+      "להתחיל מ-React DevTools Profiler - לאתר קומפוננטות עם render times ארוכים",
+      "Chrome Performance tab - לראות long tasks, layout thrashing, JS time",
+      "לבדוק אם יש re-renders מיותרים (במיוחד בקומפוננטות גדולות)",
+      "לבדוק bundle size עם source-map-explorer",
+      "Network tab - בקשות איטיות, חוסר caching",
+      "Memoization (React.memo, useMemo, useCallback) רק במקומות הנכונים"
+    ],
+    "sampleAnswer": "הצעד הראשון הוא לאבחן ולא לנחש. אני פותח React DevTools Profiler ומקליט interaction של המשתמש שאיטית. רואים אילו קומפוננטות מרנדרות הרבה ובאיזה משך. לאחר מכן Chrome DevTools Performance tab - לראות long tasks ב-main thread, layout shifts וכו'. אם הבעיה ב-bundle size, אני מריץ source-map-explorer. רק אחרי שזיהיתי את ה-bottleneck אני מיישם אופטימיזציה ספציפית: code splitting, lazy loading, memoization, virtualization של רשימות ארוכות וכו'."
+  },
+  {
+    "topic": "react",
+    "type": "discussion",
+    "difficulty": 2,
+    "prompt": "ספר על באג שקרה לך עם useEffect ואיך פתרת אותו.",
+    "keyPoints": [
+      "תאר את הסימפטום (מה קרה רע, מה ציפית שיקרה)",
+      "מה היו תלות ה-useEffect שגרמו לבעיה",
+      "Stale closure, dependency חסרה, או infinite loop?",
+      "הצג את התיקון (הוספת dependency, useRef, useCallback וכו')",
+      "מה היה הלקח הכללי"
+    ],
+    "sampleAnswer": "בדף פרופיל היה useEffect שנקרא לפונקציית fetchUser כל ענייה ל-id. הוספתי משתנה count בתוך ה-effect ולא כללתי אותו ב-dependency array. התוצאה: stale closure - count תמיד היה הערך הראשון. ESLint עם react-hooks/exhaustive-deps שלף לי את הבעיה. הפתרון היה להוסיף את count ל-dependency array, או יותר נכון - לעבור ל-useReducer כדי שהעדכון לא יסתמך על הערך הקודם של count. הלקח: לסמוך על ה-linter ולא לסמוך על closures שמחזיקים ערכי state."
+  },
+  {
+    "topic": "react",
+    "type": "discussion",
+    "difficulty": 3,
+    "prompt": "איך אתה מנהל state באפליקציה גדולה?",
+    "keyPoints": [
+      "להבדיל בין סוגי state: server state, UI state, form state, URL state",
+      "Server state עם React Query / SWR - cache, refetch, sync",
+      "Global UI state עם Context או Zustand/Redux",
+      "Form state עם React Hook Form",
+      "URL state עם React Router params/search",
+      "להימנע מ-Redux אוטומטית - לבחור לפי צורך"
+    ],
+    "sampleAnswer": "אני מתחיל מלהבחין בין סוגי state. Server state (נתונים מהשרת) אני מנהל ב-React Query כי הוא נותן caching, refetch ו-optimistic updates בחינם. UI state גלובלי קטן (theme, modal פתוח) - Context או Zustand. Form state - React Hook Form. URL state (filters, pagination) - מנוהל ב-URL כדי שיהיה shareable. רק אם יש state מורכב שמשותף בין הרבה מסכים אני שוקל Redux. הרעיון הוא לא להעמיס global store בכל דבר - זה הופך את הקוד שביר ולא בטיב."
+  },
+  {
+    "topic": "react",
+    "type": "discussion",
+    "difficulty": 2,
+    "prompt": "מתי היית משתמש ב-Context ומתי לא?",
+    "keyPoints": [
+      "Context טוב ל-state שבאמת גלובלי וקבוע יחסית: theme, auth, locale",
+      "Context לא טוב ל-state שמשתנה תכופות - גורם ל-re-renders של כל הצרכנים",
+      "אם רק 2-3 קומפוננטות צריכות - עדיף props",
+      "אם יש logic complex - עדיף Redux/Zustand",
+      "Split contexts כשיש כמה ערכים שונים"
+    ],
+    "sampleAnswer": "Context מתאים ל-state שבאמת גלובלי ולא משתנה הרבה: theme, user/auth, language. אני נמנע ממנו ל-state שמשתנה תכופות (כל תזוזת עכבר) כי כל צרכן של ה-Context יעשה re-render. אם רק שתי קומפוננטות צריכות לחלוק state - עדיף לרים את ה-state לאב המשותף ולהעביר props. אם יש לוגיקה מורכבת או הרבה updates - עדיף Zustand או Redux שמאפשרים selectors שמונעים re-render."
+  },
+  {
+    "topic": "react",
+    "type": "discussion",
+    "difficulty": 2,
+    "prompt": "איך היית מונע prop drilling?",
+    "keyPoints": [
+      "Context API לערכים שמשותפים בעץ עמוק",
+      "Component composition - להעביר children במקום props",
+      "State management library (Zustand, Redux)",
+      "Custom hooks שמסתירים את המקור",
+      "לחשוב מחדש על מבנה הקומפוננטות (אולי הירארכיה לא נכונה)"
+    ],
+    "sampleAnswer": "פתרון ראשון - Component Composition: במקום להעביר props דרך 5 שכבות, אני מעביר את הקומפוננטה כ-children. דוגמה: <Layout><Sidebar /><Content /></Layout> במקום Layout שמקבל הכל. פתרון שני - Context API לערכים שבאמת נדרשים בעומק. פתרון שלישי - אם זה state מורכב, ספריית ניהול state כמו Zustand עם custom hooks נקיים. לפעמים prop drilling הוא סימן לכך שהארכיטקטורה לא טובה - שווה לחשוב מחדש על מבנה העץ."
+  },
+  {
+    "topic": "react",
+    "type": "discussion",
+    "difficulty": 3,
+    "prompt": "איך עובד ה-rendering pipeline של React?",
+    "keyPoints": [
+      "Render phase - פונקציות הקומפוננטות רצות, יוצרות Virtual DOM",
+      "Reconciliation - השוואה (diffing) בין Virtual DOM ישן לחדש",
+      "Commit phase - עדכון ה-DOM האמיתי בפועל",
+      "useEffect רץ אחרי commit",
+      "useLayoutEffect רץ אחרי commit לפני paint",
+      "Concurrent features ב-React 18+: priorities, interrupting"
+    ],
+    "sampleAnswer": "ה-pipeline מורכב משלושה שלבים. ראשית, ה-Render phase: React מריץ את פונקציות הקומפוננטות ומקבל Virtual DOM tree חדש. שנית, Reconciliation: React משווה את ה-tree החדש לקודם ומחשב מה השתנה (diffing). שלישית, ה-Commit phase: React מבצע את העדכונים הנדרשים ב-DOM האמיתי. אחרי ה-commit רצים useEffect (לפעולות צד אסינכרוניות) ו-useLayoutEffect שרץ סינכרונית לפני שהדפדפן צובע. ב-React 18 התווסף concurrent rendering שמאפשר ל-React לעצור render באמצע ולהמשיך לפי priority."
+  },
+  {
+    "topic": "react",
+    "type": "discussion",
+    "difficulty": 2,
+    "prompt": "מה קורה כשעושים setState?",
+    "keyPoints": [
+      "React רושם את הבקשה לעדכון state",
+      "Batching - מספר setState באותה event מתבצעים יחד",
+      "Scheduler מחליט מתי לעשות re-render לפי priority",
+      "פונקציית הקומפוננטה רצה שוב עם ה-state החדש",
+      "Reconciliation + Commit כמו ב-pipeline הרגיל",
+      "setState אסינכרוני - הערך החדש לא זמין מיד באותה פונקציה"
+    ],
+    "sampleAnswer": "כש-setState נקרא, React לא מעדכן את ה-state מיד. הוא רושם את הבקשה ומחכה - אם יש כמה setState ב-event הנדל (אפילו ב-promise ו-timeout ב-React 18) הוא עושה batching ומריץ render אחד עבור כולם. אחרי ה-batching, ה-Scheduler מחליט מתי להריץ render, פונקציית הקומפוננטה רצה עם ה-state החדש, ולבסוף ה-DOM מתעדכן. חשוב לזכור: setState אסינכרוני - אי אפשר לקרוא את הערך החדש באותה פונקציה. צריך להשתמש ב-callback form: setState(prev => prev + 1)."
+  },
+  {
+    "topic": "react",
+    "type": "discussion",
+    "difficulty": 2,
+    "prompt": "איך היית בונה מערכת של reusable components?",
+    "keyPoints": [
+      "להתחיל מ-design tokens (colors, spacing, typography)",
+      "Atomic Design או דומה - atoms, molecules, organisms",
+      "Props API נקי - לא להעמיס דברים שלא צריך",
+      "תמיכה ב-customization דרך className/style/slots",
+      "תיעוד עם Storybook",
+      "אל תבנה הכל מאפס - שקול Radix/Headless UI כבסיס"
+    ],
+    "sampleAnswer": "אני מתחיל ב-design tokens (CSS variables לצבעים, רווחים, גופנים). על גביהם בונה atoms קטנים: Button, Input, Text, Icon. עליהם מולקולות: FormField, Card, Dialog. הקריטריון לקומפוננטה reusable הוא props API נקי וגנרי, ללא הנחות עסקיות מבית. אני משתמש ב-Storybook לתיעוד ולבדיקה ויזואלית. עבור קומפוננטות מורכבות כמו Dialog ו-Tooltip אני בונה על Radix Primitives - מקבל a11y בחינם, ומעצב מעליו. ככה לא ממציא את הגלגל."
+  },
+  {
+    "topic": "react",
+    "type": "discussion",
+    "difficulty": 2,
+    "prompt": "איך אתה מטפל ב-API calls בתוך React?",
+    "keyPoints": [
+      "ספריית data fetching (React Query / SWR / RTK Query)",
+      "useEffect + fetch בסיסי כשהפרויקט קטן",
+      "טיפול ב-loading, error, success states",
+      "Cancellation עם AbortController",
+      "Error boundaries לקריסות",
+      "Retry, caching, refetch on focus"
+    ],
+    "sampleAnswer": "ברוב הפרויקטים אני משתמש ב-React Query. הוא נותן בחינם: caching, deduplication, retry, refetch on focus, ו-state של loading/error/data בצורה נקייה. עבור פרויקט קטן יש useEffect עם fetch, AbortController לביטול, ו-state מנוהל ידנית. בכל מקרה: מטפל ב-loading, error, ו-empty states במפורש. עוטף קומפוננטות כבדות ב-Error Boundary שמטפל בקריסות. החלק החשוב - לעולם לא לעשות fetch בתוך render. רק ב-useEffect או דרך hook ייעודי."
+  },
+  {
+    "topic": "react",
+    "type": "discussion",
+    "difficulty": 2,
+    "prompt": "איך אתה מטפל ב-loading ו-error states?",
+    "keyPoints": [
+      "Skeleton loaders במקום spinners - חוויה טובה יותר",
+      "מציג error UI מפורט עם פעולת retry",
+      "להבחין בין error חולף (network) ל-error קבוע (404, 500)",
+      "Empty state - לא לשכוח את המקרה של dataset ריק",
+      "אופטימיסטיק updates במקרים מתאימים"
+    ],
+    "sampleAnswer": "אני בונה את הקומפוננטה כך שמטפלת ב-4 מצבים: loading, error, empty, ו-success. ל-loading אני משתמש ב-skeleton במקום spinner - זה נותן הרגשה של מהירות גם אם לא. ל-error: הודעה ברורה למשתמש (לא stack trace) וכפתור retry. ל-empty: explanation וקריאה לפעולה (לא רק 'אין מידע'). ל-success: הנתונים. אם הבקשה מהירה, אני משתמש באופטימיסטיק update - עדכון מיידי ב-UI שעובד אם השרת מאשר ומתבטל אם נכשל."
+  },
+  {
+    "topic": "react",
+    "type": "discussion",
+    "difficulty": 3,
+    "prompt": "מה ההבדל בין SSR ל-CSR ב-Next.js?",
+    "keyPoints": [
+      "CSR (Client-Side Rendering): השרת מחזיר HTML ריק + JS, הדפדפן מרנדר",
+      "SSR (Server-Side Rendering): השרת מרנדר HTML מלא, הדפדפן מקבל מוכן",
+      "SSG (Static Site Generation): רינדור בזמן build, HTML סטטי",
+      "ISR (Incremental Static Regeneration): SSG עם refresh תקופתי",
+      "השפעה על SEO, time to first byte, hydration",
+      "App Router ב-Next 13+: Server Components בברירת מחדל"
+    ],
+    "sampleAnswer": "CSR - הדפדפן מקבל HTML ריק עם JS, ומבצע את הרינדור אצלו. מהיר לפיתוח אבל איטי בטעינה ראשונית וגרוע ל-SEO. SSR - השרת מבצע את הרינדור ומחזיר HTML מלא, מה שטוב לזמן טעינה וסקריפט מנועי חיפוש. אחרי ה-HTML מגיע ה-JS שעושה Hydration. ב-Next.js יש גם SSG (build-time, מהיר מאוד) ו-ISR (build-time עם refresh). מ-Next 13 App Router שינה הכל: ברירת המחדל היא Server Components שרצים רק בשרת בלי שליחת JS ללקוח - יותר מהיר ויותר חסכוני."
+  },
+  {
+    "topic": "react",
+    "type": "discussion",
+    "difficulty": 3,
+    "prompt": "איך עובד hydration?",
+    "keyPoints": [
+      "השרת מחזיר HTML סטטי מלא",
+      "הדפדפן מצייר את ה-DOM הסטטי מיד",
+      "JS נטען ברקע",
+      "React מתחבר ל-DOM הקיים ומוסיף event listeners",
+      "Mismatch בין server HTML ל-client render גורם לבאג",
+      "Selective/Progressive hydration ב-React 18+"
+    ],
+    "sampleAnswer": "Hydration הוא תהליך שבו React 'מתאקלם' ל-HTML שכבר מצויר ב-DOM. הזרימה: השרת מחזיר HTML סטטי, הדפדפן מצייר אותו מיד, ה-JS נטען בהמשך, ואז React מתחבר ל-DOM הקיים, מוסיף event listeners ו-state. אם יש hydration mismatch (השרת רינדר משהו שונה מהלקוח) React מתלונן וגם יכול לפרק הכל. ב-React 18 התווסף Selective Hydration - React יכול לעצור hydration של חלק אחד כדי לטפל באינטראקציית משתמש בחלק אחר."
+  },
+
+  {
+    "topic": "react",
+    "type": "discussion",
+    "difficulty": 3,
+    "prompt": "איך היית בונה Design System לאפליקציה?",
+    "keyPoints": [
+      "להתחיל מ-design tokens משותפים עם המעצב",
+      "לעבוד עם Figma ולסנכרן עם הקוד (Tokens Studio)",
+      "לבנות atoms בסיסיים, אחר כך מולקולות",
+      "Storybook לתיעוד אינטראקטיבי",
+      "Theming - תמיכה ב-light/dark",
+      "Documentation ל-usage guidelines ולא רק לקוד"
+    ],
+    "sampleAnswer": "אני מתחיל מ-design tokens שמסונכרנים עם המעצב (Figma → JSON). אלה צבעים, רווחים, גופנים, רדיוסים, צללים. על גביהם בונים atoms: Button, Input, Text. אחרי שיש מספיק atoms יציבים, בונים molecules כמו FormField ו-Card. כל קומפוננטה מקבלת תיעוד ב-Storybook עם דוגמאות שימוש ו-variants. תיעוד חשוב כמו הקוד - לא 'מה ה-props' אלא 'מתי להשתמש'. ל-theming משתמש ב-CSS variables על :root שמשתנים לפי data-theme."
+  },
+  {
+    "topic": "react",
+    "type": "discussion",
+    "difficulty": 2,
+    "prompt": "איך אתה מבטיח consistency בין UI components?",
+    "keyPoints": [
+      "Design tokens כמקור יחיד של אמת",
+      "ESLint rules שאוסרות שימוש בערכים hardcoded",
+      "Component library משותפת",
+      "Code review",
+      "Visual regression testing (Chromatic, Percy)",
+      "Storybook כ-source of truth"
+    ],
+    "sampleAnswer": "מקור יחיד של אמת זה המפתח. כל הצבעים, רווחים וגופנים מוגדרים ב-design tokens, ויש lint rule שמונע ערכים מספריים ישירות ב-CSS. ספריית קומפוננטות פנימית עם Storybook משמשת כתיעוד ויזואלי - אם מישהו צריך כפתור, הוא משתמש ב-Button מהספרייה. Visual regression testing עם Chromatic תופס שינויים לא מכוונים בעיצוב. בצוות גדול - PR templates שדורשים screenshots לפני merge."
+  },
+  {
+    "topic": "react",
+    "type": "discussion",
+    "difficulty": 3,
+    "prompt": "איך היית מטפל ב-performance של דף כבד?",
+    "keyPoints": [
+      "אבחון ראשון עם DevTools - לא לנחש",
+      "Code splitting עם React.lazy ו-dynamic import",
+      "Image optimization (lazy loading, next/image, WebP)",
+      "Virtualization של רשימות ארוכות (react-window)",
+      "Debounce/throttle על search ו-scroll",
+      "Bundle analysis - להסיר תלויות מיותרות",
+      "CDN ו-caching headers"
+    ],
+    "sampleAnswer": "קודם כל אבחון - Lighthouse ו-Chrome DevTools Performance. אם הבעיה ב-bundle size, מבצע code splitting עם React.lazy לראוטים ולקומפוננטות כבדות. תמונות - lazy loading עם loading attribute או next/image, ובפורמט WebP/AVIF. רשימות ארוכות - virtualization עם react-window. אינטראקציות יקרות - debounce על search, throttle על scroll. בודק את ה-bundle עם source-map-explorer ומסיר תלויות מיותרות. אחרון: CDN לאסיטים, caching headers נכונים, ו-CRR/SSR אם רלוונטי."
+  },
+  {
+    "topic": "react",
+    "type": "discussion",
+    "difficulty": 3,
+    "prompt": "איך אתה מונע unnecessary re-renders?",
+    "keyPoints": [
+      "React.memo לקומפוננטות שמקבלות props קבועים",
+      "useMemo לחישובים יקרים",
+      "useCallback להעברת פונקציות ל-memo-ed children",
+      "Split context כדי שלא כל צרכן יקבל update",
+      "להעביר state כמה שיותר נמוך בעץ",
+      "לא לעטוף הכל ב-memo - שווה רק כשיש בעיה"
+    ],
+    "sampleAnswer": "הכלל הראשון - לא לבצע אופטימיזציה מוקדמת. רק כשיש בעיית performance מאומתת. הכלים: React.memo עוטף קומפוננטות שמקבלות אותם props, useMemo שומר חישוב יקר, useCallback שומר רפרנס של פונקציה. שיפור מבני: להעביר state כמה שיותר קרוב למקום שמשתמש בו, כדי לצמצם re-renders של אבות. בקונטקסט - לפצל אותו - context אחד לdata שמשתנה הרבה, אחד לdata קבוע - כדי שצרכנים של הקבוע לא יעדכנו לחינם."
+  },
+  {
+    "topic": "react",
+    "type": "discussion",
+    "difficulty": 2,
+    "prompt": "איך אתה עושה code splitting?",
+    "keyPoints": [
+      "React.lazy + Suspense לקומפוננטות",
+      "Dynamic import לקטעי קוד",
+      "Route-based splitting (כל ראוט הוא chunk נפרד)",
+      "Component-based - מודלים, dialogs, charts שלא תמיד מוצגים",
+      "Vendor splitting - React/lodash בchunks נפרדים",
+      "להימנע מ-over-splitting (יותר מדי בקשות = איטי)"
+    ],
+    "sampleAnswer": "ברמת ראוט: React.lazy + Suspense - כל route page נטען רק כשמגיעים אליו. ברמת קומפוננטה: דברים שלא תמיד נחוצים - dialogs מורכבים, ספריות chart - נטענים בלחיצה. ב-Vite/Webpack: vendor chunks (React, ספריות חיצוניות) נפרדים מהקוד שלי כדי שיהיו cached טוב יותר. הזהירות: לא overdo - יותר מדי chunks קטנים פוגעים בביצועים בגלל overhead של HTTP. בודק את התוצאה ב-Network tab ובכלי bundle analyzer."
+  },
+  {
+    "topic": "react",
+    "type": "discussion",
+    "difficulty": 2,
+    "prompt": "איך אתה מטפל ב-large forms?",
+    "keyPoints": [
+      "React Hook Form / Formik במקום state ידני",
+      "Schema validation (Zod / Yup)",
+      "Field-level validation, לא בכל הטופס",
+      "Uncontrolled inputs כשאפשר - פחות renders",
+      "פיצול לשלבים (multi-step) אם מאוד גדול",
+      "Auto-save ל-localStorage כדי לא לאבד נתונים"
+    ],
+    "sampleAnswer": "אני משתמש ב-React Hook Form - הוא משתמש ב-uncontrolled inputs ולכן לא גורם ל-re-render בכל הקלדה. Validation מבוצע עם Zod schema שגם נותן types אוטומטית. אם הטופס באמת ארוך, מחלק ל-multi-step עם wizard pattern. auto-save ל-localStorage כל כמה שניות מונע אובדן נתונים אם המשתמש מאבד את הדף. רלוונט גם: error states ברורים ליד כל field, ולא רק בסוף."
+  },
+  {
+    "topic": "react",
+    "type": "discussion",
+    "difficulty": 3,
+    "prompt": "איך היית בונה infinite scroll?",
+    "keyPoints": [
+      "IntersectionObserver על sentinel element בסוף הרשימה",
+      "API עם cursor-based pagination (לא offset)",
+      "React Query useInfiniteQuery או state manuel",
+      "Virtualization אם הרשימה הופכת ארוכה מאוד",
+      "טיפול ב-loading, end-of-list, error",
+      "Scroll position restoration כשחוזרים לדף"
+    ],
+    "sampleAnswer": "אני שם sentinel element ריק בסוף הרשימה ומשתמש ב-IntersectionObserver - כשהוא נכנס ל-viewport, אני טוען את הדף הבא. עדיף cursor-based pagination על השרת (לא offset שמתחבר רע עם רשימות שמשתנות). ב-React משתמש ב-useInfiniteQuery של React Query - הוא נותן את כל הניהול (state, refetch). אם הרשימה גדולה מאוד (אלפי פריטים), משלב גם virtualization עם react-virtual כדי לא לרנדר את כל ה-DOM. חשוב: לטפל ב-end-of-list ולשמור scroll position אם המשתמש עוזב וחוזר."
+  },
+  {
+    "topic": "react",
+    "type": "discussion",
+    "difficulty": 3,
+    "prompt": "איך היית בונה autocomplete search?",
+    "keyPoints": [
+      "Debounce על ה-input (300ms טיפוסי)",
+      "Cancel בקשות ישנות עם AbortController",
+      "טיפול ב-race conditions",
+      "מצבי ביניים: loading, no results, error",
+      "Keyboard navigation (arrow keys, enter, escape)",
+      "ARIA attributes ל-accessibility",
+      "Caching של תוצאות"
+    ],
+    "sampleAnswer": "אני מתחיל מ-debounce על ה-input - 300ms בדרך כלל. בכל קריאה לשרת אני מבטל את הקריאה הקודמת עם AbortController. גם ככה לפעמים בקשה ישנה חוזרת אחרי חדשה - לכן אני שומר request id ו-discard תוצאות לא רלוונטיות. מציג בבירור: loading state, no results, ו-keyboard navigation עם ArrowUp/ArrowDown/Enter/Escape. ARIA attributes חשובים: role=combobox, aria-expanded, aria-activedescendant. אם רלוונט - cache של תוצאות לשאילתות זהות, כדי לא לקרוא שוב לשרת."
+  },
+  {
+    "topic": "react",
+    "type": "discussion",
+    "difficulty": 3,
+    "prompt": "איך אתה מטפל ב-race conditions ב-frontend?",
+    "keyPoints": [
+      "AbortController לביטול בקשות ישנות",
+      "Request IDs - לקבל רק תוצאות עדכניות",
+      "useEffect cleanup function",
+      "React Query מטפל בזה בעצמו",
+      "להבין שhttp לא מבטיח סדר תגובות",
+      "ניסוי בlocal slow network כדי לאתר"
+    ],
+    "sampleAnswer": "Race conditions באים כשבקשות חוזרות לא לפי הסדר - למשל בfilter שהמשתמש משנה מהר. הפתרון הסטנדרטי: AbortController בכל בקשה, ובחזרה מ-useEffect מבטלים את הקודמת. בנוסף, אני שומר request id ובודק אם התשובה רלוונטית לבקשה הנוכחית. ב-React Query אין צורך - הוא מטפל בכך פנימית. כדי לאתר את הבעיה, מבצע throttling של הרשת ב-DevTools ובודק. הלקח: לא להניח סדר על תגובות HTTP."
+  },
+  {
+    "topic": "react",
+    "type": "discussion",
+    "difficulty": 3,
+    "prompt": "איך אתה עושה debugging של production issue?",
+    "keyPoints": [
+      "להתחיל מ-error tracking (Sentry / Rollbar)",
+      "Source maps - חשוב לחפש את הקוד המקורי",
+      "User session replay (LogRocket, FullStory)",
+      "Server logs לחפש קורלציה זמנית",
+      "לשחזר locally עם הסביבה הנכונה",
+      "Feature flags לבטל פיצ׳ר חשוד מהר",
+      "Postmortem מסודר אחרי הפתרון"
+    ],
+    "sampleAnswer": "הצעד הראשון - error tracking כמו Sentry. אני מסתכל באירוע: stack trace (עם source maps כדי לראות קוד מקורי), context (משתמש, browser, URL), ו-breadcrumbs. אם זה רגיש - session replay מ-LogRocket מראה בדיוק מה המשתמש עשה. במקביל בודק server logs לחפש שגיאות בצד השרת. מנסה לשחזר locally - לרוב צריך לקנפג את הסביבה כמו production. אם הפיצ׳ר ניתן להפעלה דרך flag, מבטל אותו זמנית כדי שלא ימשיך לפגוע במשתמשים. בסוף - postmortem מסודר מה היה השורש ואיך מונעים בעתיד."
+  },
+
+  {
+    "topic": "node",
+    "type": "discussion",
+    "difficulty": 2,
+    "prompt": "מה קורה כשדפדפן טוען אתר מההתחלה?",
+    "keyPoints": [
+      "DNS lookup - תרגום הדומיין ל-IP",
+      "TCP handshake + TLS handshake (אם HTTPS)",
+      "HTTP request - GET של HTML",
+      "Server returns HTML",
+      "Browser parses HTML - מתחיל לבנות DOM",
+      "Resources נטענים (CSS, JS, images) - חלקם blocking",
+      "JS executes, DOM ready, page interactive"
+    ],
+    "sampleAnswer": "ראשית, DNS lookup ממיר את הדומיין ל-IP. אחר כך TCP handshake שלוש דרך, ואם HTTPS גם TLS handshake. ה-browser שולח HTTP GET ל-HTML. בזמן שה-HTML מגיע, ה-parser מתחיל לבנות DOM. כש-CSS מתגלה - הוא נטען (render-blocking). JS scripts ללא async/defer חוסמים גם הם. כש-DOM ו-CSSOM מוכנים, נבנה Render Tree, מבוצע Layout, ולבסוף Paint. כש-JS רץ, הוא יכול לשנות את ה-DOM. ב-document.DOMContentLoaded הדף מוכן לאינטראקציה, וב-window.load כל המשאבים נטענו."
+  },
+  {
+    "topic": "node",
+    "type": "discussion",
+    "difficulty": 2,
+    "prompt": "איך עובד HTTP request lifecycle?",
+    "keyPoints": [
+      "Client בונה request (method, URL, headers, body)",
+      "DNS lookup + TCP/TLS connection",
+      "Request נשלח, server מקבל",
+      "Server processes - middlewares, route handler, DB queries",
+      "Response נבנה (status, headers, body)",
+      "Response חוזר ללקוח",
+      "Connection נסגר או נשמר (keep-alive)"
+    ],
+    "sampleAnswer": "הלקוח בונה בקשה עם method (GET/POST), URL, headers ו-body אם רלוונטי. אחרי DNS ו-TCP/TLS, הבקשה נשלחת. בצד השרת: middlewares רצים (logging, auth, parsing), אחר כך ה-route handler. בתוכו עשויים להיות DB queries, קריאות לשירותים אחרים, או business logic. השרת בונה response: status code (200, 404, וכו'), headers (content-type, cache-control), ו-body. ה-response חוזר ללקוח, ה-connection או נסגר או נשאר פתוח (keep-alive) לבקשות נוספות."
+  },
+  {
+    "topic": "node",
+    "type": "discussion",
+    "difficulty": 1,
+    "prompt": "מה ההבדל בין cookies ל-localStorage?",
+    "keyPoints": [
+      "Cookies: נשלחים אוטומטית עם כל request, יש להם expiration",
+      "LocalStorage: לא נשלחים, נשאר עד שמוחקים, גישה רק ב-JS",
+      "Cookies: עד ~4KB, LocalStorage: עד ~5-10MB",
+      "Cookies: HttpOnly מונע גישה מ-JS (מגן מ-XSS)",
+      "LocalStorage: לא בטוח לטוקנים רגישים",
+      "Cookies: Secure, SameSite attributes לבטחון"
+    ],
+    "sampleAnswer": "Cookies נשלחים אוטומטית עם כל בקשה לשרת, מוגבלים ל-4KB, ויש להם תוקף. הם מתאימים ל-session: HttpOnly cookie לא ניגש מ-JS ולכן מוגן מ-XSS. LocalStorage נשמר רק בצד הלקוח, גישה מ-JS, עד 10MB, ולא נשלח אוטומטית. הוא טוב ל-UI preferences (theme, language) אבל לא בטוח ל-tokens רגישים כי כל XSS יכול לקרוא אותו. הכלל: סיסמאות ו-tokens רגישים → HttpOnly Cookie. נתוני UI → LocalStorage."
+  },
+  {
+    "topic": "node",
+    "type": "discussion",
+    "difficulty": 2,
+    "prompt": "איך JWT עובד end-to-end?",
+    "keyPoints": [
+      "המשתמש שולח אימייל וסיסמה",
+      "השרת מאמת ויוצר token: header.payload.signature",
+      "Header: אלגוריתם וסוג, Payload: user id, role, exp",
+      "Signature: HMAC של header+payload עם secret",
+      "הלקוח שומר את ה-token (Cookie או LocalStorage)",
+      "בכל בקשה - Authorization: Bearer TOKEN",
+      "השרת מאמת signature ובודק expiration",
+      "Stateless - השרת לא שומר sessions"
+    ],
+    "sampleAnswer": "המשתמש מתחבר עם email/password. השרת מאמת ויוצר JWT - שלושה חלקים מופרדים בנקודה: header (אלגוריתם), payload (user id, role, exp), ו-signature שהוא HMAC של header+payload עם secret של השרת. הלקוח שומר את ה-token, ומצרף אותו לכל בקשה ב-Authorization: Bearer header. השרת מקבל ומאמת: בודק את ה-signature (האם הוא תואם ל-secret) ומוודא שה-token לא פג תוקף. אם הכל תקין - יודע מי המשתמש ומה ה-role שלו ללא DB lookup. החיסרון - אי אפשר לבטל token לפני שהוא יפוג, אלא אם משתמשים ברשימת blacklist."
+  },
+  {
+    "topic": "node",
+    "type": "discussion",
+    "difficulty": 3,
+    "prompt": "איך אתה שומר session בצורה בטוחה?",
+    "keyPoints": [
+      "JWT ב-HttpOnly Secure Cookie - מונע XSS",
+      "SameSite=Strict/Lax - מונע CSRF",
+      "Refresh token + Access token (קצר טווח)",
+      "לא לשמור tokens רגישים ב-LocalStorage",
+      "Rotate refresh tokens",
+      "HTTPS חובה - תמיד",
+      "Server-side session blacklist במקרה הצורך"
+    ],
+    "sampleAnswer": "אני שומר access token קצר טווח (15 דק׳) ו-refresh token ארוך טווח (7 ימים) ב-HttpOnly Secure Cookies עם SameSite=Strict. HttpOnly מונע גישה מ-JS (XSS לא יכול לקרוא), Secure מבטיח שליחה רק ב-HTTPS, SameSite מונע CSRF. שמירה ב-LocalStorage היא טעות נפוצה - חשופה ל-XSS. ב-refresh אני rotate את ה-token: כל בקשת refresh מחזירה token חדש ומבטלת את הישן. במקרה של logout, מוסיף את ה-token ל-blacklist בצד השרת (Redis) עד פג התוקף."
+  },
+  {
+    "topic": "node",
+    "type": "discussion",
+    "difficulty": 2,
+    "prompt": "מה זה CORS ולמה זה קיים?",
+    "keyPoints": [
+      "Cross-Origin Resource Sharing - שיתוף משאבים בין דומיינים",
+      "Same-Origin Policy של הדפדפן מונע בקשות בין דומיינים",
+      "CORS מאפשר לשרת להצהיר 'אני מאשר בקשות מ-origin X'",
+      "Preflight OPTIONS לבקשות מורכבות",
+      "Access-Control-Allow-Origin header",
+      "מטרה: הגנה מ-CSRF ומגישה לא מורשית מאתרים זדוניים"
+    ],
+    "sampleAnswer": "Same-Origin Policy הוא מנגנון אבטחה בדפדפן שמונע מאתר אחד לקרוא דאטה מאתר אחר. למשל - אתר זדוני לא יכול לעשות fetch ל-API של הבנק שלי וכך לגנוב מידע. CORS הוא הדרך של השרת להצהיר במפורש 'אני מתיר ל-origin X לקרוא לי'. בבקשות מורכבות (עם custom headers, POST של JSON), הדפדפן שולח preflight OPTIONS לפני הבקשה האמיתית, והשרת חייב להחזיר Access-Control-Allow-Origin, Allow-Methods, Allow-Headers. בלי זה הדפדפן יחסום."
+  },
+  {
+    "topic": "node",
+    "type": "discussion",
+    "difficulty": 2,
+    "prompt": "מה זה caching ואיך אתה משתמש בו בפועל?",
+    "keyPoints": [
+      "Browser cache (HTTP cache headers)",
+      "CDN cache לאסטים סטטיים",
+      "Application cache - Redis למשל ל-DB queries",
+      "Cache-Control, ETag, Last-Modified headers",
+      "Cache invalidation - הבעיה הכי קשה",
+      "Stale-while-revalidate strategy",
+      "React Query / SWR ב-frontend"
+    ],
+    "sampleAnswer": "Caching שומר תוצאות יקרות כדי לא לחזור עליהן. בדפדפן: Cache-Control header אומר לכמה זמן לשמור משאב, ETag/Last-Modified מאפשרים conditional requests. CDN מחזיק עותקים של assets ליד המשתמש - הופך את התגובה מ-500ms ל-50ms. בצד השרת: Redis לשאילתות DB יקרות עם TTL. ב-frontend: React Query עושה caching אוטומטי עם invalidation. הבעיה הקשה היא cache invalidation - מתי לרענן. אסטרטגיה נפוצה: stale-while-revalidate - להחזיר את הישן, ובמקביל לרענן ברקע."
+  },
+  {
+    "topic": "node",
+    "type": "discussion",
+    "difficulty": 2,
+    "prompt": "מה זה CDN ולמה זה חשוב?",
+    "keyPoints": [
+      "Content Delivery Network - רשת servers ברחבי העולם",
+      "מחזיק עותקים של תוכן סטטי (images, JS, CSS)",
+      "המשתמש מקבל מהשרת הקרוב גיאוגרפית",
+      "מוריד עומס מהשרת המקורי",
+      "Caching headers שולטים על behavior",
+      "DDoS protection בחלק מה-CDN",
+      "Cloudflare, CloudFront, Fastly"
+    ],
+    "sampleAnswer": "CDN זה רשת שרתים מבוזרת גלובלית שמחזיקה עותקים של תוכן סטטי. במקום שכל משתמש בעולם יוריד מהשרת שלי, הוא מקבל מהnode הקרוב גיאוגרפית. תוצאה: latency נמוך משמעותית, פחות עומס על המקור, וגם DDoS protection בonus. הCDN מחליט מה לשמור לפי Cache-Control headers שאני קובע. אסטים שאני בונה (JS bundle, CSS) מקבלים hash בשם, אז אני יכול להגדיר Cache-Control: max-age=31536000 immutable - חסכון אדיר. דוגמאות: Cloudflare, AWS CloudFront, Fastly."
+  },
+  {
+    "topic": "node",
+    "type": "discussion",
+    "difficulty": 3,
+    "prompt": "איך עובד browser rendering pipeline (DOM עד paint)?",
+    "keyPoints": [
+      "HTML parsing → DOM tree",
+      "CSS parsing → CSSOM",
+      "DOM + CSSOM → Render Tree (רק מה שיוצג)",
+      "Layout (Reflow) - חישוב גדלים ומיקומים",
+      "Paint - מילוי pixels (color, image, text)",
+      "Composite - שילוב layers על המסך",
+      "JS יכול לעשות trigger layout/paint ולגרום jank"
+    ],
+    "sampleAnswer": "הדפדפן מנתח HTML ובונה DOM tree. במקביל, CSS נטען ונבנה CSSOM. השניים מתחברים ל-Render Tree - מכיל רק אלמנטים שיוצגו (לא display:none). אחר כך מתבצע Layout - חישוב הגודל והמיקום של כל element. ואז Paint - הדפדפן ממלא pixels - color, text, images לכל layer. לבסוף Composite - שילוב הlayers על המסך. כל שינוי שדורש re-layout (שינוי גודל element) יקר; שינוי שמשפיע רק על paint (color, opacity) זול יותר. CSS transforms ו-opacity מטופלים ב-GPU על שכבה נפרדת - מהיר מאוד."
+  },
+  {
+    "topic": "node",
+    "type": "discussion",
+    "difficulty": 2,
+    "prompt": "מה גורם ל-layout shift?",
+    "keyPoints": [
+      "תמונות בלי width/height מוגדרים",
+      "פונטים שנטענים אחרי טקסט (FOIT/FOUT)",
+      "Content שמוזרק דינמית בדף (ads, embeds)",
+      "iframes ללא גודל קבוע",
+      "אנימציות שמשנות layout במקום transform/opacity",
+      "Cumulative Layout Shift (CLS) - מדד של Core Web Vitals"
+    ],
+    "sampleAnswer": "Layout Shift קורה כשאלמנטים זזים אחרי שהדף כבר מוצג, ויוצר חוויה רעה. הסיבות הנפוצות: תמונות בלי width/height מוגדרים בHTML - כשהן נטענות, כל מה שמתחת זז. פונטים שנטענים מאוחר וגורמים flash of unstyled text. תוכן דינמי שנכנס מאוחר (פרסומות, iframe-ים) ודוחף תוכן אחר. הפתרון: להגדיר reserved space לכל המשאבים, font-display: swap לפונטים, ולהשתמש ב-transform/opacity לאנימציות במקום ב-top/left. CLS הוא מדד ב-Core Web Vitals - מתחת ל-0.1 נחשב טוב."
+  },
+
+  {
+    "topic": "node",
+    "type": "discussion",
+    "difficulty": 3,
+    "prompt": "איך היית מעצב REST API למערכת שלך?",
+    "keyPoints": [
+      "Resources במונחי שם עצם, לא פעלים: /users, /orders",
+      "HTTP methods נכונים: GET לקריאה, POST ליצירה, PUT/PATCH עדכון, DELETE",
+      "Status codes משקפים את התוצאה",
+      "Pagination, filtering, sorting via query params",
+      "Versioning - /v1/users או Accept header",
+      "Consistent error format",
+      "OpenAPI/Swagger לתיעוד"
+    ],
+    "sampleAnswer": "אני מעצב לפי REST conventions: endpoints במונחי resources בשם עצם, רבים: /users, /users/:id, /users/:id/orders. HTTP methods מנותבים נכון: GET לקריאה, POST ליצירה (201), PUT/PATCH עדכון, DELETE למחיקה. Status codes מדויקים: 200, 201, 204, 400, 401, 403, 404, 409, 500. שדות גנריים בכל response: id, createdAt, updatedAt. Pagination: ?page=1&limit=20 או cursor-based. Versioning - /v1/users. Error format אחיד: { error: 'message', code: 'ERR_XYZ', details }. תיעוד עם OpenAPI/Swagger כדי שצוות frontend יוכל לעבוד עצמאית."
+  },
+  {
+    "topic": "node",
+    "type": "discussion",
+    "difficulty": 3,
+    "prompt": "איך אתה בונה authentication system?",
+    "keyPoints": [
+      "Register: hashed password (bcrypt) + email verification",
+      "Login: השוואה ל-hash, החזרת JWT + refresh token",
+      "Password reset via email link עם token ייחודי",
+      "Rate limiting על login + register",
+      "RBAC - roles ו-permissions",
+      "Logout - blacklist token עד פג תוקף",
+      "Optional: OAuth (Google, GitHub)"
+    ],
+    "sampleAnswer": "Register: מחזיק את הסיסמה כ-bcrypt hash עם salt rounds=10. שולח אימייל verification עם token חד-פעמי. Login: בודק שהמייל מאומת, משווה bcrypt, ומחזיר access token (15 דק׳) + refresh token (7 ימים) ב-HttpOnly cookies. Password reset: יוצר token ייחודי עם TTL, שולח לאימייל, בקבלה השרת מאמת ומאפשר שינוי. כל endpoint רגיש (login, register, reset) מוגן ב-rate limiting. RBAC: role על המשתמש (user/admin/moderator) ו-Guard בכל route שדורש role. Logout: מוסיף token ל-blacklist ב-Redis עד פג תוקפו."
+  },
+  {
+    "topic": "node",
+    "type": "discussion",
+    "difficulty": 3,
+    "prompt": "איך אתה מגן על API מ-abuse?",
+    "keyPoints": [
+      "Rate limiting per IP/user",
+      "Authentication - לא להאמין ללקוח",
+      "Input validation בכל endpoint (DTOs, schemas)",
+      "CORS configured נכון",
+      "Helmet ל-security headers",
+      "WAF / Cloudflare DDoS protection",
+      "Logging ו-alerts לפעילות חשודה"
+    ],
+    "sampleAnswer": "שכבות הגנה: ראשית rate limiting ברמת ה-IP וברמת ה-user (X requests per minute). שנית authentication חובה לכל endpoint רגיש - אין דבר כזה 'בוודאי הוא מאומת'. שלישית input validation - DTOs עם class-validator שבודקים types, lengths, formats. רביעית CORS עם allow-list מפורש של origins. חמישית Helmet שמכניס security headers (HSTS, CSP, X-Frame-Options). שישית WAF/Cloudflare כדי לסנן בקשות זדוניות לפני שהן מגיעות. שביעית logging מסודר עם alerting על patterns חריגים - הרבה 401 מאותו IP, request rates חורגים."
+  },
+  {
+    "topic": "node",
+    "type": "discussion",
+    "difficulty": 2,
+    "prompt": "איך אתה עושה rate limiting?",
+    "keyPoints": [
+      "ספרייה כמו express-rate-limit",
+      "Token bucket או Sliding window algorithms",
+      "Redis ל-state משותף בין instances",
+      "מפתחות לפי IP, user ID, או endpoint",
+      "Headers בתגובה: X-RateLimit-Limit, Remaining, Reset",
+      "Status 429 Too Many Requests",
+      "הבחנה בין auth ל-public endpoints"
+    ],
+    "sampleAnswer": "אני משתמש ב-express-rate-limit עם Redis store (כדי שיעבוד בכמה instances). אסטרטגיה: sliding window. לכל endpoint רגיש (login, register) limit נמוך - 5 לדקה. ל-API רגיל - 60 לדקה למשתמש. headers בתגובה מאפשרים ל-client לדעת מצב: X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset. כשמגיע ל-limit, מחזיר 429 עם Retry-After header. בנוסף - rate limiting ברמת Cloudflare/WAF לפני שמגיע לאפליקציה, למקרים קיצוניים."
+  },
+  {
+    "topic": "node",
+    "type": "discussion",
+    "difficulty": 3,
+    "prompt": "איך אתה מטפל ב-concurrent requests?",
+    "keyPoints": [
+      "Node.js single-threaded + Event Loop = async by nature",
+      "DB עם connection pool, לא connection חדש בכל בקשה",
+      "Transactions למניעת race conditions ב-DB",
+      "Pessimistic locking (SELECT FOR UPDATE)",
+      "Optimistic locking (version column)",
+      "Idempotency keys לבקשות חוזרות",
+      "Queue (BullMQ) ל-long running"
+    ],
+    "sampleAnswer": "Node מטפל ב-concurrent requests באופן טבעי הודות ל-Event Loop. הבעיה האמיתית היא race conditions ב-DB. אם שני משתמשים מנסים לשנות אותה רשומה - תלוי במצב יש דריסה. הפתרון: לעבוד עם transactions, ולחסום בעת הצורך (SELECT FOR UPDATE) למניעת בעיות. עבור מקרים שונים: optimistic locking - עמודת version שעולה בכל update, וכשמעדכן בודק שהגרסה תואמת. ל-payments חשוב מאוד idempotency keys - אם הלקוח שולח את אותה בקשה פעמיים, מובטח שלא תיגבה פעמיים. פעולות כבדות עוברות ל-queue (BullMQ) כדי לא לחסום את ה-API."
+  },
+  {
+    "topic": "node",
+    "type": "discussion",
+    "difficulty": 3,
+    "prompt": "איך אתה בונה websocket system scalable?",
+    "keyPoints": [
+      "Socket.io או native ws",
+      "Sticky sessions ב-load balancer (אותו client לאותו server)",
+      "Redis Pub/Sub לשידור בין instances",
+      "Authentication על ה-connection",
+      "Heartbeat לזיהוי connections מתות",
+      "Message queue (Kafka/RabbitMQ) אם volume גבוה מאוד",
+      "Horizontal scaling - לא vertical"
+    ],
+    "sampleAnswer": "WebSockets stateful לפי טבעם - חיבור פתוח לאורך זמן. ב-scale, ה-load balancer חייב sticky sessions: כל client חוזר לאותו server שאיתו פתח חיבור. אם אני רוצה שמשתמש על server A יקבל הודעה ממשתמש על server B - Redis Pub/Sub: server B מפרסם ל-Redis, server A מאזין ושולח ל-clients הרלוונטיים. ב-volume מאוד גבוה (millions of users) Kafka עדיף. אבטחה: authentication בהקמת ה-connection (JWT ב-query או header), ובדיקת הרשאות בכל message. heartbeat כל 30 שניות לזיהוי clients מנותקים. תמיד horizontal scaling - להוסיף instances, לא vertical."
+  },
+  {
+    "topic": "node",
+    "type": "discussion",
+    "difficulty": 3,
+    "prompt": "איך היית בונה מערכת chat real-time?",
+    "keyPoints": [
+      "WebSocket / Socket.io לחיבור bi-directional",
+      "Rooms - לפי conversation/channel",
+      "Persistence - שמירת הודעות ב-DB (Postgres/Mongo)",
+      "Indexing - על conversationId + createdAt לpagination",
+      "Read receipts ו-typing indicators",
+      "Push notifications כשuser offline",
+      "End-to-end encryption לפרטיות (אופציונלי)",
+      "Horizontal scaling עם Redis Pub/Sub"
+    ],
+    "sampleAnswer": "Frontend מתחבר ל-WebSocket עם JWT. ה-server מקבל ומאמת, ומצרף את המשתמש ל-room/s שהוא חבר בהם. כל הודעה: מתפרסמת ל-room (כל המשתתפים שמחוברים), נשמרת ב-DB עם conversationId, senderId, content, createdAt. ה-DB עם index על (conversationId, createdAt) לטעינה יעילה של history. פיצ'רים: typing indicator - event שעובר רק through socket, לא נשמר. read receipts - שדה lastReadAt לכל משתתף בשיחה. אם המשתמש offline - push notification עוברת ב-FCM/APNs. ב-scale - מספר instances עם Redis Pub/Sub כדי לסנכרן הודעות בין servers."
+  },
+  {
+    "topic": "node",
+    "type": "discussion",
+    "difficulty": 2,
+    "prompt": "איך אתה עושה error handling ב-backend?",
+    "keyPoints": [
+      "Try/catch בכל async route handler",
+      "Centralized error middleware ב-Express/NestJS",
+      "Custom error classes (NotFoundError, ValidationError)",
+      "Logging מפורט (Sentry / Winston / Pino)",
+      "User-friendly messages לקליינט",
+      "אל תחשוף stack traces או DB details",
+      "Different handling: 4xx vs 5xx"
+    ],
+    "sampleAnswer": "אני משתמש ב-centralized error handling. ב-NestJS - exception filter גלובלי שתופס כל שגיאה. שגיאות עסקיות (user not found, validation) - custom classes שיורשות מ-NotFoundException, BadRequestException וכו'. שגיאות לא צפויות (DB down, bug) - 500 generic לcliente, אבל full stack trace ב-logs. אף פעם לא חושף את ה-stack trace ללקוח בproduction. כל שגיאה הולכת ל-Sentry עם context (user id, request id, URL). הודעות שגיאה ללקוח הן user-friendly ולא טכניות. הבחנה ברורה: 4xx זה הלקוח אשם, 5xx זה אנחנו - alert מיידי לצוות."
+  },
+  {
+    "topic": "node",
+    "type": "discussion",
+    "difficulty": 3,
+    "prompt": "איך אתה מחלק מערכת למודולים או services?",
+    "keyPoints": [
+      "Bounded Contexts (Domain-Driven Design)",
+      "כל module / service אחראי על תחום עסקי",
+      "מינימום קישור בין modules",
+      "Shared kernel רק לאסבסטיים (auth, common utilities)",
+      "תקשורת דרך API / events ולא דרך DB משותף",
+      "תחילה monolith מודולרי, אחר כך אולי microservices"
+    ],
+    "sampleAnswer": "אני מחלק לפי bounded contexts - תחומים עסקיים נפרדים. בפרויקט learning: Users (rgisteration, auth), Questions (CRUD), Exams (sessions, scoring), AI (grading). כל module מנהל את הdomain שלו, יש לו entities, services וcontrollers משלו. תקשורת בין modules - דרך service interfaces ולא דרך DB משותף. shared kernel מצומצם - DTOs בסיסיים, common utils. אני מתחיל מ-modular monolith - כל module בתוך אותו codebase אבל מנותק לוגית. רק כשיש סיבה אמיתית (scale שונה, ownership, technology) אני שוקל להפריד ל-microservice."
+  },
+  {
+    "topic": "node",
+    "type": "discussion",
+    "difficulty": 3,
+    "prompt": "מתי היית עובר מ-monolith ל-microservices?",
+    "keyPoints": [
+      "כשיש צוותים שונים שאחראים על תחומים שונים",
+      "כשחלק מהמערכת צריך scale שונה משאר",
+      "כשטכנולוגיה שונה מתאימה למשימה (Python ל-ML)",
+      "כשהזמן build/deploy של ה-monolith פוגע ב-productivity",
+      "סיבות שגויות: 'כי כולם עושים', 'כי זה modern'",
+      "התחירים: complexity, networking, debugging"
+    ],
+    "sampleAnswer": "אני שוקל מעבר רק כשיש כאב אמיתי. שלוש סיבות תקפות: 1) צוותים שונים שלא רוצים לחכות אחד לשני (deploy independence). 2) חלק מהמערכת דורש scale או טכנולוגיה שונה - למשל ML service ב-Python בעוד כל השאר ב-Node. 3) הגדר monolith גדל ובטעינה/build הופך לבעיה. סיבות שגויות שאני נמנע מהן: 'כי microservices מודרני' או 'כי גוגל עושה'. החיסרונות: complexity של networking, distributed transactions, observability, ו-debugging הופך לסיוט. בגישה שלי - מתחיל monolithic modular נקי, ומפצל רק כש-pain ספציפי מצדיק."
+  },
+
+  {
+    "topic": "node",
+    "type": "discussion",
+    "difficulty": 3,
+    "prompt": "תכנן מערכת כמו WhatsApp / chat realtime.",
+    "keyPoints": [
+      "Clients: WebSocket connection authenticated",
+      "Gateway/Load Balancer עם sticky sessions",
+      "Chat servers (stateless ככל האפשר)",
+      "Message broker (Redis Pub/Sub / Kafka)",
+      "Persistence: Cassandra/Mongo לטרילון הודעות",
+      "User presence: Redis עם TTL",
+      "Push notifications כשoffline",
+      "End-to-end encryption (Signal protocol)"
+    ],
+    "sampleAnswer": "Architecture ברמה גבוהה: clients מתחברים דרך WebSocket ל-Gateway שמטפל ב-authentication וב-routing ל-chat server מתאים (sticky sessions). chat servers stateless ככל האפשר. כשהודעה מגיעה: 1) נשמרת ב-DB (Cassandra טוב לכמות גדולה ו-write-heavy). 2) מתפרסמת דרך message broker (Kafka או Redis Pub/Sub). 3) חוזרת לכל המשתתפים המחוברים. presence (online/offline/typing) - ב-Redis עם TTL קצר. כשuser offline - מערכת push notifications (FCM/APNs). לפרטיות end-to-end encryption בסגנון Signal - השרת רק מעביר ciphertext. ל-media (תמונות, וידאו) - upload ל-object storage (S3) ושיתוף URL."
+  },
+  {
+    "topic": "node",
+    "type": "discussion",
+    "difficulty": 3,
+    "prompt": "תכנן מערכת upload ו-storage לקבצים.",
+    "keyPoints": [
+      "Direct upload ל-object storage (S3) via signed URLs",
+      "לא להעביר את הקובץ דרך השרת",
+      "Validation: גודל, סוג, virus scanning",
+      "CDN לדאונלוד",
+      "Metadata ב-DB (file name, size, owner, mime)",
+      "Resumable uploads לקבצים גדולים",
+      "Permissions - איך בודקים מי יכול לראות"
+    ],
+    "sampleAnswer": "הclient לא מעלה דרך השרת שלי - זה יקר ומגביל. במקום: client מבקש מהשרת signed URL ל-S3 (pre-signed POST), מעלה ישירות לS3. השרת רק שומר metadata ב-DB: filename, size, mime, ownerId. הבדיקה: גודל מקסימלי, סוגי קבצים מותרים. אחרי upload - lambda טריגר על S3 לעשות virus scan ו-thumbnail generation לתמונות. דאונלוד: signed URLs קצרי טווח כדי שלא יודלפו, ו-CloudFront CDN לcaching. permissions: לפני שאני מנפיק signed URL, בודק שהמשתמש יכול לראות את הקובץ הזה (ACL ב-DB). לקבצים גדולים - multipart upload עם resumability."
+  },
+  {
+    "topic": "node",
+    "type": "discussion",
+    "difficulty": 3,
+    "prompt": "תכנן מערכת recommendation פשוטה.",
+    "keyPoints": [
+      "Collaborative filtering: משתמשים דומים אהבו",
+      "Content-based: items עם תכונות דומות",
+      "Hybrid - שילוב של שניהם",
+      "אחסון: user-item matrix",
+      "Offline computation לעדכון יומי + online ל-real-time",
+      "Cold start problem - משתמש חדש או item חדש",
+      "Metrics: CTR, conversion"
+    ],
+    "sampleAnswer": "למתחילים אני בונה content-based: לכל item יש tags/features. אם המשתמש אהב item עם tag X, אני ממליץ items אחרים עם tag X. פשוט ועובד מהיום הראשון. כשיש מספיק users אני מוסיף collaborative filtering: 'משתמשים שאהבו את A גם אהבו B'. כדי לא לחשב הכל בכל בקשה - אני מבצע offline job כל לילה שמכין top-K recommendations per user ב-Redis. בעת חיפוש בזמן אמת - lookup מהיר. cold start: למשתמש חדש - להציע popular items. ל-item חדש - להסתמך על content-based בלבד. למדידה: CTR (click-through) ו-conversion rate על המלצות."
+  },
+  {
+    "topic": "node",
+    "type": "discussion",
+    "difficulty": 3,
+    "prompt": "איך היית בונה מערכת AI feature עם RAG (בהקשר שלך)?",
+    "keyPoints": [
+      "RAG = Retrieval Augmented Generation",
+      "אינדוקס תיעוד/דאטה ל-vector embeddings",
+      "Vector DB (pgvector, Pinecone, Weaviate)",
+      "בקשת משתמש → embedding → top-K retrieval",
+      "Build prompt עם החיפוש + הקשר",
+      "LLM call עם הprompt",
+      "Caching לתשובות נפוצות",
+      "Evaluation - איך מודדים איכות"
+    ],
+    "sampleAnswer": "אני בונה feature לבדיקת קוד אינטליגנטית באפליקציית CodeMode Learning. הזרימה: אינדוקס פעם אחת - אני שולח את כל תיעוד React/Node/TS למודל embedding, מקבל וקטורים, ושומר ב-pgvector. בזמן אמת: התשובה של המשתמש לשאלה נבחרת מומרת ל-vector, אני מחפש top-5 קטעי תיעוד דומים. אז בונה prompt לClaude: 'הנה השאלה, הנה התשובה של המשתמש, הנה תיעוד רלוונטי, האם התשובה נכונה ולמה?'. Claude מחזיר feedback ספציפי. אני שומר תשובות נפוצות ב-Redis cache. ל-evaluation - דאטהסט של תשובות מסומנות ידנית כ-נכון/לא-נכון, ואני בודק ש-RAG מסכים."
+  },
+  {
+    "topic": "node",
+    "type": "discussion",
+    "difficulty": 3,
+    "prompt": "איך היית משפר scalability של מערכת קיימת?",
+    "keyPoints": [
+      "מדוד קודם - אל תנחש בעיות",
+      "Horizontal scaling > vertical",
+      "Caching agressivי במקומות הנכונים",
+      "DB indexes ו-query optimization",
+      "Read replicas להפרדת קריאות וכתיבות",
+      "Async processing - queues לעבודה כבדה",
+      "CDN לאסטים סטטיים",
+      "Profile ולא optimize prematurely"
+    ],
+    "sampleAnswer": "הצעד הראשון הוא תמיד למדוד - APM כמו DataDog או New Relic, וזיהוי ה-bottleneck. בלי דאטה אני לא משער. אחרי שזיהיתי: אם הבעיה ב-DB, מתחיל מ-indexes חסרים ו-N+1 queries. אם זה עוזר אבל לא מספיק - read replicas להפרדת קריאות וכתיבות. אם השרת הוא הבעיה - horizontal scaling, להוסיף instances מאחורי load balancer. עבודות כבדות (image processing, AI calls) - להוציא לqueue (BullMQ) ולתת לworkers לבצע ב-background. caching ב-Redis לדאטה שנקראת הרבה ולא משתנה. CDN לכל static assets. ובסוף - לא לעשות premature optimization. רק אם יש כאב מאומת."
+  }
+]
